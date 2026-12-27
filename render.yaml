@@ -9,12 +9,8 @@ services:
       - key: NODE_ENV
         value: production
       - key: AI_PROVIDER
-        value: auto
+        value: gemini
       - key: GEMINI_API_KEY
         sync: false
-      - key: OPENAI_API_KEY
-        sync: false
       - key: GEMINI_MODEL
-        value: gemini-2.0-flash
-      - key: OPENAI_MODEL
-        value: gpt-4o-mini
+        value: gemini-3.5-flash-lite
