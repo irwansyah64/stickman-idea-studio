@@ -4,8 +4,7 @@ Full-stack starter for a responsive website and installable Progressive Web App 
 
 ## Included
 - 10 story genres and AI generation of 10 ideas per request
-- Multi-provider AI: Google Gemini and OpenAI
-- Auto mode: Gemini first, OpenAI fallback
+- Gemini API integration (free tier where available)
 - Story Builder: production-oriented scene-by-scene script
 - Storyboard Builder: shot-by-shot visual breakdown
 - Local project archive (browser localStorage)
@@ -15,44 +14,36 @@ Full-stack starter for a responsive website and installable Progressive Web App 
 
 ## Requirements
 - Node.js 18+
-- Gemini API key and/or OpenAI API key
+- Gemini API key from Google AI Studio
 
 ## Run locally
-1. Extract the project.
-2. Run `npm install`.
-3. Copy `.env.example` to `.env`.
-4. Add one or both API keys to `.env`.
-5. Run `npm run dev`.
-6. Open the Vite URL shown in terminal (usually http://localhost:5173).
+1. Run `npm install`.
+2. Copy `.env.example` to `.env`.
+3. Add your Gemini API key to `.env`.
+4. Run `npm run dev`.
+5. Open the Vite URL shown in terminal.
 
 ## Production
-- Set environment variables on your hosting provider.
+- Set `GEMINI_API_KEY` as a secret environment variable on your host.
 - Run `npm install && npm run build`.
 - Run `npm start`.
 - The Express server serves `dist` and `/api` from the same origin.
-- Deploy to a Node.js host such as Render, Railway, Fly.io, or a VPS.
-- Configure HTTPS and a custom domain.
-- For an installable PWA, serve over HTTPS. Use browser “Add to Home Screen” / “Install app”.
+- Deploy over HTTPS to use the PWA install flow.
 
-## AI provider selection
-In the app's AI configuration:
-- Auto fallback: Gemini first, then OpenAI if Gemini fails.
-- Gemini: only Gemini.
-- OpenAI: only OpenAI.
+## AI provider
+The free-hosting setup uses Gemini only by default. The configured model is `gemini-3.5-flash-lite`; verify free-tier eligibility and quotas in your Google AI Studio account. Do not enable Google Cloud billing if you want to keep API usage at $0. The Gemini free tier has usage limits and availability can vary.
 
-Environment variables:
+## Environment variables
 - `GEMINI_API_KEY`
-- `OPENAI_API_KEY`
-- `GEMINI_MODEL` (default `gemini-2.0-flash`)
-- `OPENAI_MODEL` (default `gpt-4o-mini`)
-- `AI_PROVIDER` (default `auto`)
+- `GEMINI_MODEL` (default `gemini-3.5-flash-lite`)
+- `AI_PROVIDER` (default `gemini`)
 - `PORT` (default `8787`)
 
-## Security and production notes
+## Security and limitations
 - Never commit `.env` or expose API keys in frontend variables.
 - Add authentication, per-user database storage, rate limiting, request quotas, and abuse monitoring before opening a public multi-user deployment.
-- The included project archive uses browser localStorage for a first usable version; it is not cloud sync.
-- The PWA manifest is included. Add production icons and a service worker before app-store packaging.
+- Projects are saved in browser localStorage on the device; they do not sync to the cloud.
+- AI features require an internet connection.
 - Native iOS/Android store distribution requires a wrapper such as Capacitor and store signing/review.
 
 ## API endpoints
@@ -62,7 +53,7 @@ Environment variables:
 - `POST /api/storyboard`
 
 ## PWA installation
-Includes manifest, icon, and service worker. Deploy over HTTPS, open in Safari on iPad, then Share → Add to Home Screen. AI endpoints require internet; only app shell is cached.
+Deploy over HTTPS, open in Safari on iPad, then Share → Add to Home Screen. Only the app shell is cached.
 
-## Render deployment
-A render.yaml blueprint is included. Create a Blueprint from this project repository and add GEMINI_API_KEY and OPENAI_API_KEY as secret environment variables. Review hosting costs before deployment.
+## Render free deployment
+Create a Blueprint from this GitHub repository. The blueprint specifies Render's Free web service plan. Free services sleep after inactivity and may take about a minute to wake. Review the provider's current usage limits before deployment.
